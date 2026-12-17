@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=LinBanque
+GenericName=Personal finance
+GenericName[fr]=Gestion de comptes bancaires
+Comment=Manage your bank accounts, compatible with RealBank files
+Comment[fr]=Gérez vos comptes bancaires, compatible avec les fichiers RealBank
+Exec=linbanque %F
+Icon=linbanque
+Terminal=false
+Categories=Office;Finance;GTK;
+MimeType=application/x-realbank;
+Keywords=bank;account;money;budget;realbank;banque;compte;
+StartupWMClass=fr.linbanque.LinBanque

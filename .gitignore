@@ -1,0 +1,9 @@
+# Reference material, not distributed (proprietary RealBank application and manual, analysis files)
+RealBank.app/
+RealBank/
+realbank.gpr
+realbank.rep/
+recherche-web/
+__pycache__/
+*.pyc
+*_bkp_*.rbk

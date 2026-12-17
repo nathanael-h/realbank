@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linbanque"
+version = "1.0.0"
+description = "Personal bank account manager for Linux, compatible with RealBank (.rbk) files"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = ["PyGObject"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Environment :: X11 Applications :: GTK",
+    "Natural Language :: French",
+    "Natural Language :: English",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.scripts]
+linbanque = "linbanque.ui.app:main"
+
+[tool.setuptools]
+packages = ["linbanque", "linbanque.ui"]
