@@ -48,7 +48,7 @@ RealBank needs Python 3.10 or later, GTK 4 and PyGObject. Most distributions pro
 | Distribution | Command |
 |---|---|
 | Arch, Manjaro | `sudo pacman -S python-gobject gtk4` |
-| Debian, Ubuntu | `sudo apt install python3-gi gir1.2-gtk-4.0` |
+| Debian, Ubuntu | `sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0` |
 | Fedora | `sudo dnf install python3-gobject gtk4` |
 
 **Try it without installing.** From the RealBank folder:

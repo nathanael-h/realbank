@@ -38,7 +38,7 @@ RealBank (`.rbk`). Interface en français et en anglais.*
 ## Running
 
 RealBank needs Python ≥ 3.10, GTK 4 and PyGObject (Arch: `pacman -S python-gobject gtk4`;
-Debian/Ubuntu: `apt install python3-gi gir1.2-gtk-4.0`; Fedora: `dnf install python3-gobject gtk4`).
+Debian/Ubuntu: `apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0`; Fedora: `dnf install python3-gobject gtk4`).
 
 ```sh
 python3 -m realbank                 # from this folder

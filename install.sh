@@ -16,8 +16,8 @@ if [ "$1" = "--remove" ]; then
           "$SHARE/mime/packages/$ID.xml" "$SHARE/metainfo/$ID.metainfo.xml"
     rm -rf "$SHARE/realbank"
 else
-    python3 -c 'import gi; gi.require_version("Gtk", "4.0"); from gi.repository import Gtk' \
-        || { echo "GTK 4 and PyGObject are required (Arch: pacman -S python-gobject gtk4; Debian/Ubuntu: apt install python3-gi gir1.2-gtk-4.0)"; exit 1; }
+    python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_foreign("cairo"); from gi.repository import Gtk' \
+        || { echo "GTK 4 and PyGObject with Cairo support are required (Arch: pacman -S python-gobject gtk4; Debian/Ubuntu: apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0)"; exit 1; }
     mkdir -p "$BIN" "$SHARE/applications" "$SHARE/icons/hicolor/scalable/apps" "$SHARE/mime/packages" \
              "$SHARE/metainfo" "$SHARE/realbank"
     rm -rf "$SHARE/realbank/realbank" "$SHARE/realbank/docs"
