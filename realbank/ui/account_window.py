@@ -38,7 +38,7 @@ TOOLBAR = [  # (label, icon, action, tooltip)
     ("Balance", "x-office-spreadsheet-symbolic", "win.balance", "Balance des postes et graphiques"),
     ("Banque", "bank-symbolic", "win.parameters", "Paramètres du compte : titulaire, banque, RIB"),
     None,
-    ("Préférences", "emblem-system-symbolic", "app.preferences", "Préférences de LinBanque"),
+    ("Préférences", "emblem-system-symbolic", "app.preferences", "Préférences de RealBank"),
     ("Mes comptes", "view-list-symbolic", "app.global", "Fenêtre globale de vos comptes"),
 ]
 
@@ -62,7 +62,7 @@ class AccountWindow(Gtk.ApplicationWindow):
 
     def update_title(self):
         ro = "  " + _("(lecture seule)") if self.account.readonly else ""
-        self.set_title(f"{self.account.name}{ro} — LinBanque")
+        self.set_title(f"{self.account.name}{ro} — RealBank")
 
     # -- layout -----------------------------------------------------------------------------------
 

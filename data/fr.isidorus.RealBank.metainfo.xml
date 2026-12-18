@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>fr.isidorus.RealBank</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>RealBank</name>
+  <summary>Manage your personal bank accounts</summary>
+  <summary xml:lang="fr">Gérez vos comptes bancaires personnels</summary>
+  <developer id="fr.isidorus">
+    <name>Nathanaël</name>
+  </developer>
+  <description>
+    <p>RealBank manages personal bank accounts and opens the .rbk files of RealBank for Mac OS X directly, with no conversion.</p>
+    <p xml:lang="fr">RealBank gère vos comptes bancaires personnels et ouvre directement les fichiers .rbk de RealBank pour Mac OS X, sans conversion.</p>
+    <ul>
+      <li>Bank, committed and planned balances</li>
+      <li xml:lang="fr">Soldes banque, engagé et prévu</li>
+      <li>Categories, budgets, scheduled and split transactions, transfers between accounts</li>
+      <li xml:lang="fr">Postes, budgets, opérations programmées et ventilées, virements entre comptes</li>
+      <li>Category report with charts, OFX/QIF/CSV import and automatic reconciliation, printing</li>
+      <li xml:lang="fr">Balance des postes avec graphiques, import OFX/QIF/CSV et pointage automatique, impression</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">fr.isidorus.RealBank.desktop</launchable>
+  <url type="homepage">https://github.com/nathanael-h/realbank</url>
+  <url type="bugtracker">https://github.com/nathanael-h/realbank/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Account window</caption>
+      <image>https://raw.githubusercontent.com/nathanael-h/realbank/main/docs/images/account-window.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Category report</caption>
+      <image>https://raw.githubusercontent.com/nathanael-h/realbank/main/docs/images/category-report.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <mediatype>application/x-realbank</mediatype>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-12-18"/>
+  </releases>
+</component>

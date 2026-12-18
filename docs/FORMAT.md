@@ -1,6 +1,6 @@
 # The RealBank `.rbk` file format
 
-These notes describe what LinBanque reads and writes. They come from three sources:
+These notes describe what RealBank reads and writes. They come from three sources:
 
 - files written by RealBank 1.8.3, kept in `tests/fixtures`;
 - the RealBank 2.3.2 binary (Xojo, Mach-O i386), studied with Ghidra (through the rea MCP server) and with `llvm-objdump`;
@@ -36,8 +36,8 @@ These are the `CREATE TABLE` statements of RealBank 2.3.2, stored verbatim in th
 
 ### Differences between versions
 
-- **The holder table carries the format revision in its name.** RealBank 2.3.2 creates `TableOwner10`, reads `TableOwner4`, `5`, `8` and `9`, and runs `DROP TABLE TableOwner9` when it migrates a file. Files from RealBank 1.8.3 use `TableOwner8`. LinBanque uses whichever table has the highest number and never renames it, so an old file keeps its layout.
-- **`TableInput.linkfile` exists only from RealBank 2.x.** It holds the predefined internal transfers. LinBanque writes this column only if it exists.
+- **The holder table carries the format revision in its name.** RealBank Mac 2.3.2 creates `TableOwner10`, reads `TableOwner4`, `5`, `8` and `9`, and runs `DROP TABLE TableOwner9` when it migrates a file. Files from RealBank Mac 1.8.3 use `TableOwner8`. RealBank uses whichever table has the highest number and never renames it, so an old file keeps its layout.
+- **`TableInput.linkfile` exists only from RealBank Mac 2.x.** It holds the predefined internal transfers. RealBank writes this column only if it exists.
 - **RealBank 2.x keeps a backup when it migrates an old file.** The copy is named `X (ancienne version).rbk`.
 
 ## Values
@@ -49,7 +49,7 @@ These are the `CREATE TABLE` statements of RealBank 2.3.2, stored verbatim in th
   - row 1 holds the opening balances;
   - row 2 holds the current balances that RealBank displays.
 
-  LinBanque recomputes row 2 after every change, so RealBank shows correct figures if it opens the file again.
+  RealBank recomputes row 2 after every change, so RealBank Mac shows correct figures if it opens the file again.
 - **Balance rules**, each starting from the opening bank balance:
   - Banque = cleared operations only;
   - Engagé = cleared + committed;
@@ -81,14 +81,14 @@ An internal transfer is a pair of operations, one in each account:
 - `linkpath` holds the HFS path of the other account (`Macintosh HD:Users:me:Documents:Comptes:Livret.rbk`);
 - the second operation is the mirror of the first: opposite direction, opposite amount, same label and date.
 
-To find the mirror again, RealBank and LinBanque look in the other file for an operation that meets three conditions:
+To find the mirror again, RealBank Mac and RealBank look in the other file for an operation that meets three conditions:
 
 - `linkid = 1`;
 - the same label;
 - the opposite amount;
 - a `linkpath` pointing back to the first file.
 
-**Paths on Linux.** HFS paths do not exist on Linux, so LinBanque resolves them by file name. It looks first next to the current account, then in its parent folder. When it creates a transfer, LinBanque writes an HFS-like path built from the Linux path. RealBank also only needs the file name to work.
+**Paths on Linux.** HFS paths do not exist on Linux, so RealBank resolves them by file name. It looks first next to the current account, then in its parent folder. When it creates a transfer, RealBank writes an HFS-like path built from the Linux path. RealBank Mac also only needs the file name to work.
 
 **Attachments.** `linkfile` holds the HFS path of the attached file. It is resolved the same way, and also in the attachments folder set in the preferences.
 
@@ -101,7 +101,7 @@ To find the mirror again, RealBank and LinBanque look in the other file for an o
 - `flagunlimit`: there is no end date.
 - `gap`: the number of days before the due date at which the operation is generated.
 
-When an account opens, every due occurrence is generated, including missed ones, and `nextdate` advances past them. LinBanque asks for confirmation first.
+When an account opens, every due occurrence is generated, including missed ones, and `nextdate` advances past them. RealBank asks for confirmation first.
 
 ## Label tags
 
@@ -132,7 +132,7 @@ The binary shows how the password is checked:
 - The plaintext is the password followed by 7 random characters between `!` and `Z`, encrypted with `Encrypt` and then `FinishEncrypt`.
 - The IV, the padding and the outer encoding of `content` were not recovered, and there is no test vector.
 
-**What LinBanque does.** It does not check RealBank passwords. When it opens a protected account, it offers three choices:
+**What RealBank does.** It does not check RealBank Mac passwords. When it opens a protected account, it offers three choices:
 
 - open read-only;
 - open and keep the protection;
@@ -140,9 +140,9 @@ The binary shows how the password is checked:
 
 ## Files not supported
 
-These are RealBank's own binary formats. They are not documented and LinBanque does not read them:
+These are RealBank Mac's own binary formats. They are not documented and RealBank does not read them:
 
 - `.gbs`: saved account groups;
 - `.chq`: cheque deposit slips.
 
-LinBanque keeps its own equivalent in `~/.config/linbanque/settings.json`: the accounts of the global window and the saved searches.
+RealBank keeps its own equivalent in `~/.config/realbank/settings.json`: the accounts of the global window and the saved searches.

@@ -8,10 +8,10 @@ import sqlite3
 import tempfile
 import unittest
 
-from linbanque import hfs, logic, statements
-from linbanque.account import Account
-from linbanque.i18n import set_language
-from linbanque.rbk import (RBKFile, Operation, SubOperation, Owner, Bank, Balances, Scheduled, Post, PostGroup,
+from realbank import hfs, logic, statements
+from realbank.account import Account
+from realbank.i18n import set_language
+from realbank.rbk import (RBKFile, Operation, SubOperation, Owner, Bank, Balances, Scheduled, Post, PostGroup,
                            POINTED, ENGAGED, PLANNED, DEBIT, CREDIT, MONTH, QUARTER)
 
 HERE = os.path.dirname(__file__)
@@ -68,7 +68,7 @@ class ReadTests(Base):
     def test_not_an_account(self):
         bad = os.path.join(self.tmp, "x.rbk")
         sqlite3.connect(bad).execute("CREATE TABLE t (a)").connection.close()
-        from linbanque.rbk import RBKError
+        from realbank.rbk import RBKError
         with self.assertRaises(RBKError):
             RBKFile(bad)
 
@@ -251,7 +251,7 @@ class UtilityTests(Base):
         self.assertEqual(acc.operations[-1].mode, "Fictif")
 
     def test_readonly(self):
-        from linbanque.rbk import RBKError
+        from realbank.rbk import RBKError
         acc = Account(self.copy("Compte Exemple.rbk"), readonly=True)
         with self.assertRaises(RBKError):
             acc.add(Operation(label="x", amount=1))

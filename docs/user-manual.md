@@ -1,6 +1,6 @@
-# LinBanque — User manual
+# RealBank — User manual
 
-LinBanque manages your personal bank accounts on Linux. It is the successor of **RealBank** (Mac OS X): it opens and edits your `.rbk` files directly, with no conversion. You keep working as before: the same account window, the three balances Bank / Committed / Planned, categories, budgets and scheduled transactions.
+RealBank manages your personal bank accounts on Linux. It is the successor of **RealBank Mac** (Mac OS X): it opens and edits your `.rbk` files directly, with no conversion. You keep working as before: the same account window, the three balances Bank / Committed / Planned, categories, budgets and scheduled transactions.
 
 *Version française : [manuel-utilisateur.md](manuel-utilisateur.md).*
 
@@ -43,7 +43,7 @@ The interface follows RealBank's vocabulary. In the files and in the French inte
 
 ## 1. Installing and starting
 
-LinBanque needs Python 3.10 or later, GTK 4 and PyGObject. Most distributions provide them:
+RealBank needs Python 3.10 or later, GTK 4 and PyGObject. Most distributions provide them:
 
 | Distribution | Command |
 |---|---|
@@ -51,11 +51,11 @@ LinBanque needs Python 3.10 or later, GTK 4 and PyGObject. Most distributions pr
 | Debian, Ubuntu | `sudo apt install python3-gi gir1.2-gtk-4.0` |
 | Fedora | `sudo dnf install python3-gobject gtk4` |
 
-**Try it without installing.** From the LinBanque folder:
+**Try it without installing.** From the RealBank folder:
 
 ```sh
-python3 -m linbanque
-python3 -m linbanque "~/Documents/Accounts/Current account.rbk"   # opens an account directly
+python3 -m realbank
+python3 -m realbank "~/Documents/Accounts/Current account.rbk"   # opens an account directly
 ```
 
 **Install for your user** (no administrator rights needed):
@@ -66,25 +66,31 @@ python3 -m linbanque "~/Documents/Accounts/Current account.rbk"   # opens an acc
 
 The script installs three things:
 
-- the `linbanque` command in `~/.local/bin`;
-- the **LinBanque** entry in the applications menu;
-- the `.rbk` file association, so that double-clicking an account opens it in LinBanque.
+- the `realbank` command in `~/.local/bin`;
+- the **RealBank** entry in the applications menu;
+- the `.rbk` file association, so that double-clicking an account opens it in RealBank.
 
 To uninstall: `./install.sh --remove`. Your accounts and preferences are kept.
 
-**Language.** The interface is in English or French, following the system language. To change it, go to **Preferences › Startup › Interface language**, then restart LinBanque.
+**Flatpak, Snap and Windows.** Ready-to-install packages are produced by the project's automated build (see the README):
+
+- Flatpak: `flatpak install --user realbank.flatpak`;
+- Snap: `sudo snap install --dangerous realbank_*.snap`;
+- Windows: unzip `RealBank-windows.zip` and run `RealBank\RealBank.exe`. Preferences are kept in `%APPDATA%\realbank`.
+
+**Language.** The interface is in English or French, following the system language. To change it, go to **Preferences › Startup › Interface language**, then restart RealBank.
 
 ## 2. Bringing over your RealBank accounts
 
 1. On the Mac, copy your `.rbk` files. They are often in `Documents/Comptes RealBank`. Copy your attachments too, if you had any.
-2. On Linux, put them in one folder, for example `~/Documents/Comptes RealBank`. LinBanque suggests that folder by default if it exists.
+2. On Linux, put them in one folder, for example `~/Documents/Comptes RealBank Mac`. RealBank suggests that folder by default if it exists.
 3. Open each account with **File › Open an account…** (Ctrl+O).
 
-**Keep accounts linked by internal transfers in the same folder.** RealBank stored the location of the other account as a Mac path (`Macintosh HD:Users:…`). LinBanque finds that account by its file name, next to the open account or in its parent folder.
+**Keep accounts linked by internal transfers in the same folder.** RealBank Mac stored the location of the other account as a Mac path (`Macintosh HD:Users:…`). RealBank finds that account by its file name, next to the open account or in its parent folder.
 
-**Your files stay compatible with RealBank.** LinBanque writes the same format and recomputes the balances that RealBank displays. You can therefore open an account on a Mac again.
+**Your files stay compatible with RealBank Mac.** RealBank writes the same format and recomputes the balances that RealBank Mac displays. You can therefore open an account on a Mac again.
 
-**Password-protected accounts.** LinBanque gives you three choices; see [§ 17](#17-backups-and-security).
+**Password-protected accounts.** RealBank gives you three choices; see [§ 17](#17-backups-and-security).
 
 ## 3. Basic ideas
 
@@ -118,7 +124,7 @@ The three balances start from the account's **opening balance**:
 
 **Split.** One transaction can be spread over several categories. Example: a supermarket trip split between Food, Home and Clothing.
 
-**Internal transfer.** A transfer between two of your accounts, for example from the current account to the savings account. LinBanque creates the transaction in both accounts and keeps them in step.
+**Internal transfer.** A transfer between two of your accounts, for example from the current account to the savings account. RealBank creates the transaction in both accounts and keeps them in step.
 
 ## 4. The account window
 
@@ -141,7 +147,7 @@ From top to bottom, the window contains:
   | Auto-clear | clear with a bank statement |
   | Report | category report |
   | Bank | account settings |
-  | Preferences | LinBanque preferences |
+  | Preferences | RealBank preferences |
   | My accounts | global window |
 
 - **Balances**: Bank, Committed and Planned for the whole account.
@@ -184,11 +190,11 @@ Future transactions are highlighted. By default the newest are at the bottom, as
 | Date | Typed as dd/mm/yyyy, or picked in the calendar. |
 | Label | While you type, labels already used are suggested. Click a suggestion to use it. |
 | Category, Mode | Lists taken from the account configuration. |
-| Reference | If the mode is linked to a chequebook, the **Cheque no.** button takes the next number and advances the chequebook. LinBanque warns you when you use the last cheque. |
+| Reference | If the mode is linked to a chequebook, the **Cheque no.** button takes the next number and advances the chequebook. RealBank warns you when you use the last cheque. |
 | Amount | Always positive. Choose **Debit** or **Credit**. Both comma and point are accepted. |
 | Status | Cleared, Committed or Planned. |
 | Internal transfer | Choose the other account. The mirror transaction is created there: a credit if you enter a debit, and the other way round. |
-| Attachment | Invoice, receipt, PDF… The file stays where it is; LinBanque only remembers its location. |
+| Attachment | Invoice, receipt, PDF… The file stays where it is; RealBank only remembers its location. |
 | Note | Free text. |
 | Split | Add lines (label, category, amount). The first line, **Par défaut**, automatically takes the rest: the transaction amount minus the other lines. |
 
@@ -247,7 +253,7 @@ Click **Save** to apply all tabs at once.
 - **Next due date**: untick it to suspend the schedule;
 - **Active**.
 
-When an account is opened, LinBanque lists the transactions that are due, including those missed if you have not opened the account for a while:
+When an account is opened, RealBank lists the transactions that are due, including those missed if you have not opened the account for a while:
 
 - **Save** creates the ticked transactions. Those you untick will not be offered again.
 - **Later** asks again at the next opening.
@@ -342,7 +348,7 @@ Lines that already exist in the account (same date and amount) are unticked. Cho
 **Automatic clearing** (the **Auto-clear** button, Ctrl+*):
 
 1. Load the bank statement.
-2. LinBanque matches each statement line with an **uncleared** transaction of the same amount, within a few days. The tolerance can be set; it is 10 days by default.
+2. RealBank matches each statement line with an **uncleared** transaction of the same amount, within a few days. The tolerance can be set; it is 10 days by default.
 3. Check the matches and untick the wrong ones.
 4. Click **Clear**.
 
@@ -366,7 +372,7 @@ Menu **Account › Cheque deposit…** (Ctrl+R).
 2. For each cheque, enter the drawer, their bank and the amount. The total updates as you type.
 3. Click **OK**.
 
-LinBanque creates a credit transaction with mode **Remise**, split cheque by cheque. It can also print the deposit slip.
+RealBank creates a credit transaction with mode **Remise**, split cheque by cheque. It can also print the deposit slip.
 
 ## 13. Utilities
 
@@ -376,7 +382,7 @@ LinBanque creates a credit transaction with mode **Remise**, split cheque by che
 | **Rename a category…** | Renames the category everywhere: transactions, splits, groups, predefined and scheduled transactions. |
 | **Rename a payment mode…** | The same for a payment mode. |
 | **Remove duplicates…** | Shows the transactions that have the same date, label and amount as another one, and offers to delete them. |
-| **Fix the cleared balance…** | Enter the actual bank balance. LinBanque creates a cleared transaction with mode **Fictif** to cover the difference. |
+| **Fix the cleared balance…** | Enter the actual bank balance. RealBank creates a cleared transaction with mode **Fictif** to cover the difference. |
 | **Fix the opening balances…** | Changes the account balance before its first transaction. |
 | **Currency conversion…** | Multiplies every amount by a rate, for example 6.55957 to go from French francs to euros, and changes the currency symbol. A backup copy is made first. |
 | **Forecasts…** (Ctrl+Shift+V) | Lists the scheduled transactions of this month and next month, with the planned balance after each one. |
@@ -436,7 +442,7 @@ Menu **Edit › Preferences…** (Ctrl+,).
 
 **File › Reset preferences…** restores the default settings. Your accounts, the global window list and the saved searches are kept.
 
-Preferences are stored in `~/.config/linbanque/settings.json`.
+Preferences are stored in `~/.config/realbank/settings.json`.
 
 ## 16. Keyboard shortcuts
 
@@ -483,7 +489,7 @@ Preferences are stored in `~/.config/linbanque/settings.json`.
 
 The risky utilities make a copy themselves before changing the account: currency conversion, purge, password removal. The copy goes to the backup folder or, if none is set, next to the account, as `Name_bkp_YYYY-MM-DD.rbk`.
 
-**RealBank password.** RealBank's password does not encrypt your data: it only stopped RealBank from opening the file. LinBanque cannot check it. When you open a protected account, it gives three choices:
+**RealBank Mac password.** RealBank Mac's password does not encrypt your data: it only stopped RealBank Mac from opening the file. RealBank cannot check it. When you open a protected account, it gives three choices:
 
 - **Read-only**: view the account without any possible change;
 - **Open**: the account can be edited and the protection stays in place for RealBank;
@@ -491,7 +497,7 @@ The risky utilities make a copy themselves before changing the account: currency
 
 **To really protect your accounts**, encrypt your home folder (an option in most distribution installers) or the accounts folder, for example with a Cryptomator vault, gocryptfs or Vaults (GNOME). Do not leave your `.rbk` files on an unencrypted USB stick or cloud storage.
 
-**One program at a time.** Do not open the same account in LinBanque and another program at the same time. If your accounts are in a synchronised folder (Nextcloud, Syncthing…), close them on one computer before opening them on another.
+**One program at a time.** Do not open the same account in RealBank and another program at the same time. If your accounts are in a synchronised folder (Nextcloud, Syncthing…), close them on one computer before opening them on another.
 
 ## 18. Differences from RealBank
 
@@ -513,8 +519,8 @@ The risky utilities make a copy themselves before changing the account: currency
 
 **What is different:**
 
-- **Password**: not checked (see [§ 17](#17-backups-and-security)). LinBanque does not create new passwords.
-- **Account groups (`.gbs`) and deposit slips (`.chq`)**: these RealBank-specific files are not read. The "My accounts" list and saved searches are kept in LinBanque's preferences.
+- **Password**: not checked (see [§ 17](#17-backups-and-security)). RealBank does not create new passwords.
+- **Account groups (`.gbs`) and deposit slips (`.chq`)**: these RealBank Mac-specific files are not read. The "My accounts" list and saved searches are kept in RealBank's preferences.
 - **Mac paths**: linked accounts and attachments are found by file name. Keep them next to the account or in the attachments folder.
 - **Edit menu**: cut, copy and paste work as everywhere on Linux, with Ctrl+X, Ctrl+C and Ctrl+V in text fields.
 - **Shortcuts**: the Mac's Cmd key becomes Ctrl.
@@ -541,7 +547,7 @@ Yes. The files stay in RealBank format and the stored balances are kept up to da
 
 ---
 
-LinBanque is free software, released under the GNU GPL version 3 or later.
+RealBank is free software, released under the GNU GPL version 3 or later.
 
 - It follows how RealBank, by Pierre-Jean Goulier (Realworks), works.
 - The documentation of the file format owes a lot to the MacBanque project.

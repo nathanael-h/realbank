@@ -326,7 +326,7 @@ def password(win):
     acc = win.account
     if not acc.file.password_enabled():
         return common.alert(win, _("Ce compte n'est pas protégé par un mot de passe."),
-                            _("LinBanque ne crée pas de mot de passe : celui de RealBank ne chiffrait pas les données. "
+                            _("RealBank ne crée pas de mot de passe : celui de RealBank Mac ne chiffrait pas les données. "
                               "Pour protéger vos comptes, chiffrez votre dossier personnel ou le dossier des comptes."))
 
     def doit():

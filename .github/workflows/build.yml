@@ -1,0 +1,80 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Tests (Linux)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-4.0 libgtk-4-bin
+      - run: command -v gtk4-broadwayd  # otherwise the UI test is skipped
+      - run: python3 -m unittest discover -s tests -t . -v
+
+  flatpak:
+    name: Flatpak
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
+        with:
+          bundle: realbank.flatpak
+          manifest-path: fr.isidorus.RealBank.yml
+          cache-key: flatpak-builder-${{ github.sha }}
+
+  snap:
+    name: Snap
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: snapcore/action-build@v1
+        id: build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realbank-snap
+          path: ${{ steps.build.outputs.snap }}
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: >-
+            zip
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-pyinstaller
+            mingw-w64-ucrt-x86_64-pyinstaller-hooks-contrib
+      - name: Tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: UI test on the Windows desktop
+        run: |
+          d=$(mktemp -d)
+          cp "tests/fixtures/Compte Exemple.rbk" tests/fixtures/Virement/*.rbk "$d"
+          XDG_CONFIG_HOME="$d" PYTHONPATH=. python tests/ui_driver.py "$d"
+      - name: Build
+        run: |
+          pyinstaller --noconfirm packaging/windows/realbank.spec
+          ./dist/RealBank/RealBank.exe --help
+          cp LICENSE README.md dist/RealBank/
+          (cd dist && zip -qr ../RealBank-windows.zip RealBank)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realbank-windows
+          path: RealBank-windows.zip

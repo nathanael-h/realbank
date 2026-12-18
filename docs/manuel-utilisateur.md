@@ -1,6 +1,6 @@
-# LinBanque — Manuel de l'utilisateur
+# RealBank — Manuel de l'utilisateur
 
-LinBanque gère vos comptes bancaires personnels sous Linux. C'est le successeur de **RealBank** (Mac OS X) : il ouvre et modifie directement vos fichiers `.rbk`, sans conversion. Vous continuez à travailler comme avant : la même fenêtre de compte, les trois soldes Banque / Engagé / Prévu, les postes, les budgets, les opérations programmées.
+RealBank gère vos comptes bancaires personnels sous Linux. C'est le successeur de **RealBank Mac** (Mac OS X) : il ouvre et modifie directement vos fichiers `.rbk`, sans conversion. Vous continuez à travailler comme avant : la même fenêtre de compte, les trois soldes Banque / Engagé / Prévu, les postes, les budgets, les opérations programmées.
 
 *English version: [user-manual.md](user-manual.md).*
 
@@ -32,7 +32,7 @@ LinBanque gère vos comptes bancaires personnels sous Linux. C'est le successeur
 
 ## 1. Installation et lancement
 
-LinBanque a besoin de Python 3.10 ou plus récent, de GTK 4 et de PyGObject. La plupart des distributions les fournissent :
+RealBank a besoin de Python 3.10 ou plus récent, de GTK 4 et de PyGObject. La plupart des distributions les fournissent :
 
 | Distribution | Commande |
 |---|---|
@@ -40,11 +40,11 @@ LinBanque a besoin de Python 3.10 ou plus récent, de GTK 4 et de PyGObject. La 
 | Debian, Ubuntu | `sudo apt install python3-gi gir1.2-gtk-4.0` |
 | Fedora | `sudo dnf install python3-gobject gtk4` |
 
-**Essayer sans installer.** Depuis le dossier de LinBanque :
+**Essayer sans installer.** Depuis le dossier de RealBank :
 
 ```sh
-python3 -m linbanque
-python3 -m linbanque "~/Documents/Comptes/Compte courant.rbk"   # ouvre directement un compte
+python3 -m realbank
+python3 -m realbank "~/Documents/Comptes/Compte courant.rbk"   # ouvre directement un compte
 ```
 
 **Installer pour votre utilisateur** (sans droits administrateur) :
@@ -55,25 +55,31 @@ python3 -m linbanque "~/Documents/Comptes/Compte courant.rbk"   # ouvre directem
 
 Le script installe trois choses :
 
-- la commande `linbanque` dans `~/.local/bin` ;
-- l'entrée **LinBanque** dans le menu des applications ;
-- l'association des fichiers `.rbk`, pour qu'un double-clic sur un compte l'ouvre dans LinBanque.
+- la commande `realbank` dans `~/.local/bin` ;
+- l'entrée **RealBank** dans le menu des applications ;
+- l'association des fichiers `.rbk`, pour qu'un double-clic sur un compte l'ouvre dans RealBank.
 
 Pour désinstaller : `./install.sh --remove`. Vos comptes et vos préférences sont conservés.
 
-**Langue.** L'interface est en français ou en anglais selon la langue du système. Pour la changer, allez dans **Préférences › Démarrage › Langue de l'interface**, puis relancez LinBanque.
+**Flatpak, Snap et Windows.** Des paquets prêts à installer sont produits par la compilation automatique du projet (voir le README) :
+
+- Flatpak : `flatpak install --user realbank.flatpak` ;
+- Snap : `sudo snap install --dangerous realbank_*.snap` ;
+- Windows : décompressez `RealBank-windows.zip` et lancez `RealBank\RealBank.exe`. Les préférences sont gardées dans `%APPDATA%\realbank`.
+
+**Langue.** L'interface est en français ou en anglais selon la langue du système. Pour la changer, allez dans **Préférences › Démarrage › Langue de l'interface**, puis relancez RealBank.
 
 ## 2. Récupérer vos comptes RealBank
 
 1. Sur le Mac, copiez vos fichiers `.rbk`. Ils sont souvent dans `Documents/Comptes RealBank`. Copiez aussi vos pièces jointes, si vous en aviez.
-2. Sur Linux, placez-les dans un même dossier, par exemple `~/Documents/Comptes RealBank`. LinBanque propose ce dossier par défaut s'il existe.
+2. Sur Linux, placez-les dans un même dossier, par exemple `~/Documents/Comptes RealBank Mac`. RealBank propose ce dossier par défaut s'il existe.
 3. Ouvrez chaque compte avec **Fichier › Ouvrir un compte…** (Ctrl+O).
 
-**Gardez les comptes liés par des virements internes dans le même dossier.** RealBank notait l'emplacement de l'autre compte sous forme de chemin Mac (`Macintosh HD:Users:…`). LinBanque retrouve ce compte par son nom de fichier, à côté du compte ouvert ou dans le dossier parent.
+**Gardez les comptes liés par des virements internes dans le même dossier.** RealBank Mac notait l'emplacement de l'autre compte sous forme de chemin Mac (`Macintosh HD:Users:…`). RealBank retrouve ce compte par son nom de fichier, à côté du compte ouvert ou dans le dossier parent.
 
-**Vos fichiers restent compatibles avec RealBank.** LinBanque écrit dans le même format et recalcule les soldes que RealBank affiche. Vous pouvez donc rouvrir un compte sur un Mac.
+**Vos fichiers restent compatibles avec RealBank Mac.** RealBank écrit dans le même format et recalcule les soldes que RealBank Mac affiche. Vous pouvez donc rouvrir un compte sur un Mac.
 
-**Comptes protégés par un mot de passe.** LinBanque vous propose trois choix ; voir [§ 17](#17-sauvegardes-et-sécurité).
+**Comptes protégés par un mot de passe.** RealBank vous propose trois choix ; voir [§ 17](#17-sauvegardes-et-sécurité).
 
 ## 3. Les notions de base
 
@@ -107,7 +113,7 @@ Les trois soldes partent du **solde initial** du compte :
 
 **Ventilation.** Une même opération peut être répartie sur plusieurs postes. Exemple : un passage à l'hypermarché réparti entre Alimentation, Maison et Habillement.
 
-**Virement interne.** C'est un virement entre deux de vos comptes, par exemple du compte courant vers le livret. LinBanque crée l'opération dans les deux comptes et les garde synchronisées.
+**Virement interne.** C'est un virement entre deux de vos comptes, par exemple du compte courant vers le livret. RealBank crée l'opération dans les deux comptes et les garde synchronisées.
 
 ## 4. La fenêtre du compte
 
@@ -130,7 +136,7 @@ De haut en bas, la fenêtre contient :
   | Pointage auto | pointer avec un relevé de la banque |
   | Balance | balance des postes |
   | Banque | paramètres du compte |
-  | Préférences | préférences de LinBanque |
+  | Préférences | préférences de RealBank |
   | Mes comptes | fenêtre globale |
 
 - **Soldes** : Banque, Engagé et Prévu du compte entier.
@@ -173,11 +179,11 @@ Les opérations futures sont surlignées. Par défaut, les plus récentes sont e
 | Date | Saisie au format jj/mm/aaaa, ou avec le calendrier. |
 | Libellé | Pendant la saisie, les libellés déjà utilisés vous sont proposés. Cliquez sur une proposition pour la reprendre. |
 | Poste, Mode | Listes tirées de la configuration du compte. |
-| Référence | Si le mode est relié à un chéquier, le bouton **N° de chèque** prend le numéro suivant et avance le chéquier. LinBanque vous prévient quand vous utilisez le dernier chèque. |
+| Référence | Si le mode est relié à un chéquier, le bouton **N° de chèque** prend le numéro suivant et avance le chéquier. RealBank vous prévient quand vous utilisez le dernier chèque. |
 | Montant | Toujours positif. Choisissez **Débit** ou **Crédit**. La virgule et le point sont acceptés. |
 | Statut | Pointé, Engagé ou Prévu. |
 | Virement interne | Choisissez l'autre compte. L'opération miroir y est créée : crédit si vous saisissez un débit, et inversement. |
-| Pièce jointe | Facture, ticket, PDF… Le fichier reste où il est ; LinBanque mémorise seulement son emplacement. |
+| Pièce jointe | Facture, ticket, PDF… Le fichier reste où il est ; RealBank mémorise seulement son emplacement. |
 | Note | Texte libre. |
 | Ventilation | Ajoutez des lignes (libellé, poste, montant). La première ligne, **Par défaut**, reçoit automatiquement le reste : montant de l'opération moins les autres lignes. |
 
@@ -236,7 +242,7 @@ Cliquez sur **Enregistrer** pour appliquer tous les onglets d'un coup.
 - **Prochaine échéance** : décochez-la pour suspendre la programmation ;
 - **Active**.
 
-À l'ouverture du compte, LinBanque liste les opérations arrivées à échéance, y compris celles manquées si vous n'avez pas ouvert le compte depuis longtemps :
+À l'ouverture du compte, RealBank liste les opérations arrivées à échéance, y compris celles manquées si vous n'avez pas ouvert le compte depuis longtemps :
 
 - **Enregistrer** crée les opérations cochées. Celles que vous décochez ne seront plus proposées.
 - **Plus tard** reporte la question à la prochaine ouverture.
@@ -331,7 +337,7 @@ Les lignes qui existent déjà dans le compte (même date et même montant) sont
 **Pointage automatique** (bouton **Pointage auto**, Ctrl+*) :
 
 1. Chargez le relevé de la banque.
-2. LinBanque associe chaque ligne du relevé à une opération **non pointée** de même montant, à quelques jours près. L'écart toléré se règle ; il est de 10 jours par défaut.
+2. RealBank associe chaque ligne du relevé à une opération **non pointée** de même montant, à quelques jours près. L'écart toléré se règle ; il est de 10 jours par défaut.
 3. Vérifiez les correspondances et décochez celles qui sont fausses.
 4. Cliquez sur **Pointer**.
 
@@ -355,7 +361,7 @@ Menu **Compte › Remise de chèques…** (Ctrl+R).
 2. Pour chaque chèque, saisissez l'émetteur, sa banque et le montant. Le total se met à jour pendant la saisie.
 3. Cliquez sur **Valider**.
 
-LinBanque crée une opération de crédit de mode **Remise**, ventilée chèque par chèque. Il peut aussi imprimer le bordereau de remise.
+RealBank crée une opération de crédit de mode **Remise**, ventilée chèque par chèque. Il peut aussi imprimer le bordereau de remise.
 
 ## 13. Utilitaires
 
@@ -365,7 +371,7 @@ LinBanque crée une opération de crédit de mode **Remise**, ventilée chèque 
 | **Renommer un poste…** | Renomme le poste partout : opérations, ventilations, groupes, opérations prédéfinies et programmées. |
 | **Renommer un mode de paiement…** | Même chose pour un mode de paiement. |
 | **Supprimer les doublons…** | Affiche les opérations qui ont la même date, le même libellé et le même montant qu'une autre, et propose de les effacer. |
-| **Correction du solde pointé…** | Saisissez le solde réel de la banque. LinBanque crée une opération pointée de mode **Fictif** qui comble l'écart. |
+| **Correction du solde pointé…** | Saisissez le solde réel de la banque. RealBank crée une opération pointée de mode **Fictif** qui comble l'écart. |
 | **Correction des soldes initiaux…** | Modifie le solde du compte avant sa première opération. |
 | **Conversion de devise…** | Multiplie tous les montants par un taux, par exemple 6,55957 pour passer des francs aux euros, et change le symbole monétaire. Une copie de sécurité est faite avant. |
 | **Prévisions…** (Ctrl+Maj+V) | Liste les opérations programmées de ce mois-ci et du mois prochain, avec le solde prévu après chacune. |
@@ -425,7 +431,7 @@ Menu **Édition › Préférences…** (Ctrl+,).
 
 **Fichier › Réinitialiser les préférences…** remet les réglages par défaut. Vos comptes, la liste de la fenêtre globale et les recherches enregistrées sont conservés.
 
-Les préférences sont enregistrées dans `~/.config/linbanque/settings.json`.
+Les préférences sont enregistrées dans `~/.config/realbank/settings.json`.
 
 ## 16. Raccourcis clavier
 
@@ -472,7 +478,7 @@ Les préférences sont enregistrées dans `~/.config/linbanque/settings.json`.
 
 Les utilitaires risqués font eux-mêmes une copie avant de modifier le compte : conversion de devise, purge, retrait du mot de passe. La copie est placée dans le dossier des copies de sécurité ou, à défaut, à côté du compte, sous le nom `Nom_bkp_AAAA-MM-JJ.rbk`.
 
-**Mot de passe RealBank.** Le mot de passe de RealBank ne chiffre pas vos données : il empêchait seulement RealBank d'ouvrir le fichier. LinBanque ne sait pas le vérifier. À l'ouverture d'un compte protégé, il propose trois choix :
+**Mot de passe RealBank Mac.** Le mot de passe de RealBank Mac ne chiffre pas vos données : il empêchait seulement RealBank Mac d'ouvrir le fichier. RealBank ne sait pas le vérifier. À l'ouverture d'un compte protégé, il propose trois choix :
 
 - **Lecture seule** : consultation sans aucune modification possible ;
 - **Ouvrir** : le compte est modifiable et la protection reste en place pour RealBank ;
@@ -480,7 +486,7 @@ Les utilitaires risqués font eux-mêmes une copie avant de modifier le compte :
 
 **Pour protéger réellement vos comptes**, chiffrez votre dossier personnel (option de l'installateur de la plupart des distributions) ou le dossier des comptes, par exemple avec un coffre Cryptomator, gocryptfs ou Vaults (GNOME). Ne laissez pas vos fichiers `.rbk` sur une clé USB ou un cloud non chiffré.
 
-**Un seul programme à la fois.** N'ouvrez pas le même compte dans LinBanque et dans un autre programme en même temps. Si vos comptes sont dans un dossier synchronisé (Nextcloud, Syncthing…), fermez-les sur un ordinateur avant de les ouvrir sur un autre.
+**Un seul programme à la fois.** N'ouvrez pas le même compte dans RealBank et dans un autre programme en même temps. Si vos comptes sont dans un dossier synchronisé (Nextcloud, Syncthing…), fermez-les sur un ordinateur avant de les ouvrir sur un autre.
 
 ## 18. Différences avec RealBank
 
@@ -502,8 +508,8 @@ Les utilitaires risqués font eux-mêmes une copie avant de modifier le compte :
 
 **Ce qui change :**
 
-- **Mot de passe** : non vérifié (voir [§ 17](#17-sauvegardes-et-sécurité)). LinBanque ne crée pas de nouveaux mots de passe.
-- **Groupes de comptes (`.gbs`) et bordereaux de remise (`.chq`)** : ces fichiers propres à RealBank ne sont pas lus. La liste « Mes comptes » et les recherches enregistrées sont gardées dans les préférences de LinBanque.
+- **Mot de passe** : non vérifié (voir [§ 17](#17-sauvegardes-et-sécurité)). RealBank ne crée pas de nouveaux mots de passe.
+- **Groupes de comptes (`.gbs`) et bordereaux de remise (`.chq`)** : ces fichiers propres à RealBank Mac ne sont pas lus. La liste « Mes comptes » et les recherches enregistrées sont gardées dans les préférences de RealBank.
 - **Chemins Mac** : les comptes liés et les pièces jointes sont retrouvés par leur nom de fichier. Gardez-les à côté du compte ou dans le dossier des pièces jointes.
 - **Menu Édition** : couper, copier et coller fonctionnent comme partout sous Linux, avec Ctrl+X, Ctrl+C et Ctrl+V dans les champs de saisie.
 - **Raccourcis** : la touche Cmd du Mac devient Ctrl.
@@ -530,7 +536,7 @@ Oui. Les fichiers restent au format RealBank et les soldes enregistrés sont ten
 
 ---
 
-LinBanque est un logiciel libre, distribué sous licence GNU GPL version 3 ou ultérieure.
+RealBank est un logiciel libre, distribué sous licence GNU GPL version 3 ou ultérieure.
 
 - Il reprend le fonctionnement de RealBank, de Pierre-Jean Goulier (Realworks).
 - La documentation du format des fichiers doit beaucoup au projet MacBanque.

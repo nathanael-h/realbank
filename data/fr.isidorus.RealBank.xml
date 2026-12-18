@@ -4,7 +4,7 @@
     <sub-class-of type="application/vnd.sqlite3"/>
     <comment>RealBank account</comment>
     <comment xml:lang="fr">Compte RealBank</comment>
-    <icon name="linbanque"/>
+    <icon name="fr.isidorus.RealBank"/>
     <glob pattern="*.rbk"/>
   </mime-type>
 </mime-info>

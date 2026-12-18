@@ -1,4 +1,4 @@
-"""Application preferences, stored as JSON in $XDG_CONFIG_HOME/linbanque/settings.json."""
+"""Application preferences, stored as JSON in $XDG_CONFIG_HOME/realbank/settings.json (%APPDATA%\\realbank on Windows)."""
 
 import json
 import os
@@ -59,8 +59,9 @@ DEFAULTS = {
 
 
 def config_dir():
-    base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
-    return os.path.join(base, "linbanque")
+    base = os.environ.get("XDG_CONFIG_HOME") or (os.name == "nt" and os.environ.get("APPDATA")) \
+        or os.path.expanduser("~/.config")
+    return os.path.join(base, "realbank")
 
 
 def documents_dir():

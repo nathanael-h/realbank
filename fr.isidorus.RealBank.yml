@@ -1,0 +1,28 @@
+# Flatpak manifest. Build: flatpak-builder --user --install build fr.isidorus.RealBank.yml
+# For Flathub, replace the "dir" source with this repository's git URL and a tag.
+id: fr.isidorus.RealBank
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: realbank
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # .rbk accounts live in ordinary folders, and accounts linked by transfers are opened by path
+  - --filesystem=home
+modules:
+  - name: realbank
+    buildsystem: simple
+    build-commands:
+      - PREFIX=/app ./install.sh
+    sources:
+      - type: dir
+        path: .
+        skip:
+          - RealBank.app
+          - recherche-web
+          - realbank.rep
+          - .flatpak-builder
+          - build

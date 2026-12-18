@@ -7,3 +7,10 @@ recherche-web/
 __pycache__/
 *.pyc
 *_bkp_*.rbk
+# Build outputs
+build/
+.flatpak-builder/
+repo/
+dist/
+*.flatpak
+*.snap

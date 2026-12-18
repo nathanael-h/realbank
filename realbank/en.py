@@ -60,7 +60,7 @@ EN = {
     "Banque": "Bank",
     "Banque / Engagé / Prévu": "Bank / Committed / Planned",
     "Base SQLite endommagée : {msg}": "Damaged SQLite database: {msg}",
-    "Bienvenue dans LinBanque": "Welcome to LinBanque",
+    "Bienvenue dans RealBank": "Welcome to RealBank",
     "Bordereau de remise de chèques": "Cheque deposit slip",
     "Budget": "Budget",
     "Budget mensuel": "Monthly budget",
@@ -76,11 +76,11 @@ EN = {
     "Ce compte est ouvert en lecture seule.": "This account is open read-only.",
     "Ce compte n'est pas protégé par un mot de passe.": "This account is not password-protected.",
     "Ce compte était protégé par un mot de passe dans RealBank. Le mot de passe ne chiffre pas les données : il ne "
-    "faisait que bloquer l'ouverture dans RealBank, et LinBanque ne sait pas le vérifier. Vous pouvez ouvrir le compte "
+    "faisait que bloquer l'ouverture dans RealBank Mac, et RealBank ne sait pas le vérifier. Vous pouvez ouvrir le compte "
     "en lecture seule, l'ouvrir en conservant la protection (RealBank la demandera toujours), ou retirer la protection "
     "(une copie de sécurité est faite avant).":
         "This account was password-protected in RealBank. The password does not encrypt the data: it only blocked "
-        "opening in RealBank, and LinBanque cannot check it. You can open the account read-only, open it and keep the "
+        "opening in RealBank Mac, and RealBank cannot check it. You can open the account read-only, open it and keep the "
         "protection (RealBank will still ask for it), or remove the protection (a backup copy is made first).",
     "Ce nom est vide ou déjà utilisé.": "This name is empty or already used.",
     "Ce relevé semble concerner un autre compte ({n}).": "This statement seems to belong to another account ({n}).",
@@ -235,7 +235,7 @@ EN = {
     "L'opération liée n'a pas été effacée : {err}": "The linked transaction was not deleted: {err}",
     "L'opération miroir n'a pas pu être créée : {err}": "The mirror transaction could not be created: {err}",
     "La copie de sécurité a échoué.": "The backup copy failed.",
-    "La langue sera appliquée au prochain démarrage de LinBanque.": "The language will apply the next time LinBanque starts.",
+    "La langue sera appliquée au prochain démarrage de RealBank.": "The language will apply the next time RealBank starts.",
     "La période": "The period",
     "La ventilation dépasse le montant de l'opération.": "The split exceeds the transaction amount.",
     "Langue de l'interface": "Interface language",
@@ -266,9 +266,9 @@ EN = {
     "Lignes alternées": "Alternate row colours",
     "Lignes horizontales": "Horizontal lines",
     "Lignes verticales": "Vertical lines",
-    "LinBanque ne crée pas de mot de passe : celui de RealBank ne chiffrait pas les données. Pour protéger vos "
+    "RealBank ne crée pas de mot de passe : celui de RealBank Mac ne chiffrait pas les données. Pour protéger vos "
     "comptes, chiffrez votre dossier personnel ou le dossier des comptes.":
-        "LinBanque does not create passwords: RealBank's did not encrypt the data. To protect your accounts, encrypt "
+        "RealBank does not create passwords: RealBank Mac's did not encrypt the data. To protect your accounts, encrypt "
         "your home folder or the accounts folder.",
     "Lire la note de l'opération sélectionnée": "Read the note of the selected transaction",
     "Lire la note jointe": "Read the note",
@@ -338,7 +338,7 @@ EN = {
     "Paramètres du compte : titulaire, banque, RIB": "Account settings: holder, bank, bank details",
     "Paramètres du compte…": "Account settings…",
     "Pas assez d'opérations pointées sur la période.": "Not enough cleared transactions in the period.",
-    "Pierre-Jean Goulier, auteur de RealBank": "Pierre-Jean Goulier, author of RealBank",
+    "Pierre-Jean Goulier, auteur de RealBank pour Mac OS X": "Pierre-Jean Goulier, author of RealBank for Mac OS X",
     "Pièce jointe": "Attachment",
     "Pièce jointe : {name}": "Attachment: {name}",
     "Pièce jointe introuvable": "Attachment not found",
@@ -366,7 +366,7 @@ EN = {
     "Proposer les libellés déjà saisis (historique)": "Suggest labels already entered (history)",
     "Protection retirée.": "Protection removed.",
     "Préférences": "Preferences",
-    "Préférences de LinBanque": "LinBanque preferences",
+    "Préférences de RealBank": "RealBank preferences",
     "Préférences…": "Preferences…",
     "Prénom": "First name",
     "Prévisions": "Forecasts",
@@ -511,7 +511,7 @@ EN = {
     "{n} opérations sélectionnées. Les virements internes ne sont pas modifiés.":
         "{n} transactions selected. Internal transfers are not changed.",
     "« {name} » n'est pas un compte RealBank lisible ({err}).": "“{name}” is not a readable RealBank account ({err}).",
-    "À propos de LinBanque": "About LinBanque",
+    "À propos de RealBank": "About RealBank",
     "Écart de dates toléré (jours)": "Date tolerance (days)",
     "Édition": "Edit",
     "Émetteur": "Drawer",

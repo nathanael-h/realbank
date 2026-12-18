@@ -5,9 +5,9 @@ import glob
 import os
 import unittest
 
-from linbanque.en import EN
+from realbank.en import EN
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "linbanque")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "realbank")
 
 
 def source_strings():
@@ -19,7 +19,7 @@ def source_strings():
             if isinstance(node, ast.Call) and getattr(node.func, "id", None) == "_" and node.args \
                     and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
                 found.add(node.args[0].value)
-    from linbanque.ui.account_window import TOOLBAR
+    from realbank.ui.account_window import TOOLBAR
     for item in TOOLBAR:
         if item:
             found.update((item[0], item[3]))

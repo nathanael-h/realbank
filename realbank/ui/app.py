@@ -95,7 +95,7 @@ MENUS = lambda: [  # noqa: E731
     ]),
     (_("Aide"), [
         (_("Manuel de l'utilisateur"), "app.manual", "F1"),
-        (_("À propos de LinBanque"), "app.about", None),
+        (_("À propos de RealBank"), "app.about", None),
     ]),
 ]
 
@@ -118,7 +118,7 @@ class Application(Gtk.Application):
         icons = os.path.join(os.path.dirname(DOCS), "data", "icons")
         if os.path.isdir(icons):  # running from the source tree
             Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(icons)
-        Gtk.Window.set_default_icon_name("linbanque")
+        Gtk.Window.set_default_icon_name(APP_ID)
         self.apply_css()
         for name, cb in (("new", self.on_new), ("open", self.on_open), ("delete-account", self.on_delete_account),
                          ("reset-prefs", self.on_reset_prefs), ("quit", self.on_quit), ("preferences", self.on_prefs),
@@ -256,7 +256,7 @@ class Application(Gtk.Application):
                     self._open(path, False)
             common.choose(self.get_active_window(), _("Compte protégé par un mot de passe"),
                           _("Ce compte était protégé par un mot de passe dans RealBank. Le mot de passe ne chiffre pas "
-                            "les données : il ne faisait que bloquer l'ouverture dans RealBank, et LinBanque ne sait pas "
+                            "les données : il ne faisait que bloquer l'ouverture dans RealBank Mac, et RealBank ne sait pas "
                             "le vérifier. Vous pouvez ouvrir le compte en lecture seule, l'ouvrir en conservant la "
                             "protection (RealBank la demandera toujours), ou retirer la protection (une copie de sécurité "
                             "est faite avant)."),
@@ -369,7 +369,7 @@ class Application(Gtk.Application):
         if self.global_window:
             self.global_window.refresh()
         if language_changed:
-            common.alert(self.get_active_window(), _("La langue sera appliquée au prochain démarrage de LinBanque."))
+            common.alert(self.get_active_window(), _("La langue sera appliquée au prochain démarrage de RealBank."))
 
     def on_global(self):
         from .global_window import GlobalWindow
@@ -381,7 +381,7 @@ class Application(Gtk.Application):
 
     def on_manual(self):
         name = "manuel-utilisateur.md" if language() == "fr" else "user-manual.md"
-        for folder in (DOCS, os.path.join(sys.prefix, "share", "doc", "linbanque")):
+        for folder in (DOCS, os.path.join(sys.prefix, "share", "doc", "realbank")):
             p = os.path.join(folder, name)
             if os.path.exists(p):
                 common.open_uri(p, self.get_active_window())
@@ -392,12 +392,12 @@ class Application(Gtk.Application):
         d = Gtk.AboutDialog(transient_for=self.get_active_window(), modal=True)
         d.set_program_name(APP_NAME)
         d.set_version(__version__)
-        d.set_logo_icon_name("linbanque")
+        d.set_logo_icon_name(APP_ID)
         d.set_comments(_("Gestion de comptes bancaires personnels, compatible avec les fichiers RealBank (.rbk)."))
         d.set_license_type(Gtk.License.GPL_3_0)
         d.set_authors(["Nathanaël"])
         d.add_credit_section(_("Remerciements"), [
-            _("Pierre-Jean Goulier, auteur de RealBank"),
+            _("Pierre-Jean Goulier, auteur de RealBank pour Mac OS X"),
             _("MacBanque (github.com/jyleseigneur/MacBanque), pour la documentation du format des fichiers")])
         d.present()
 

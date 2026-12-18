@@ -1,11 +1,11 @@
-# LinBanque
+# RealBank
 
-**LinBanque is a personal bank account manager for Linux that opens and edits RealBank (`.rbk`) files directly.**
-RealBank was a Mac OS X application by Pierre-Jean Goulier (Realworks). LinBanque lets RealBank users keep
-managing their finances the same way on Linux: same account window, same three balances
+**RealBank is a personal bank account manager for Linux and Windows that opens and edits RealBank Mac (`.rbk`) files directly.**
+RealBank Mac was a Mac OS X application by Pierre-Jean Goulier (Realworks). RealBank lets RealBank Mac users keep
+managing their finances the same way on Linux or Windows: same account window, same three balances
 (Banque / Engagé / Prévu), categories and budgets, scheduled transactions, internal transfers, category report.
 
-*LinBanque est un gestionnaire de comptes bancaires pour Linux qui ouvre et modifie directement les fichiers
+*RealBank est un gestionnaire de comptes bancaires pour Linux et Windows qui ouvre et modifie directement les fichiers
 RealBank (`.rbk`). Interface en français et en anglais.*
 
 ![Account window](docs/images/fenetre-compte.png)
@@ -37,14 +37,26 @@ RealBank (`.rbk`). Interface en français et en anglais.*
 
 ## Running
 
-LinBanque needs Python ≥ 3.10, GTK 4 and PyGObject (Arch: `pacman -S python-gobject gtk4`;
+RealBank needs Python ≥ 3.10, GTK 4 and PyGObject (Arch: `pacman -S python-gobject gtk4`;
 Debian/Ubuntu: `apt install python3-gi gir1.2-gtk-4.0`; Fedora: `dnf install python3-gobject gtk4`).
 
 ```sh
-python3 -m linbanque                 # from this folder
+python3 -m realbank                 # from this folder
 ./install.sh                         # installs for your user: command, menu entry, icon, .rbk file type
 ./install.sh --remove                # uninstalls (accounts and preferences are kept)
 ```
+
+## Packages
+
+The [Build workflow](.github/workflows/build.yml) runs the tests on Linux and Windows and builds:
+
+| Package | Built from | Install |
+|---|---|---|
+| Flatpak (`realbank.flatpak`) | `fr.isidorus.RealBank.yml` (GNOME 51 runtime) | `flatpak install --user realbank.flatpak` |
+| Snap (`realbank_*.snap`) | `snap/snapcraft.yaml` (core24, GNOME extension) | `sudo snap install --dangerous realbank_*.snap` |
+| Windows (`RealBank-windows.zip`) | `packaging/windows/realbank.spec` (MSYS2 + PyInstaller) | unzip, run `RealBank\RealBank.exe` |
+
+Download them from the workflow run's artifacts. On Windows, preferences are kept in `%APPDATA%\realbank`.
 
 ## Documentation
 
@@ -69,19 +81,19 @@ The suite covers four areas:
 
 | Path | Contents |
 |---|---|
-| `linbanque/rbk.py` | Reading and writing `.rbk` files (SQLite) |
-| `linbanque/account.py` | An open account: transactions, transfers, scheduled transactions, utilities |
-| `linbanque/logic.py` | Balances, label tags, scheduling, search, category report, RIB/IBAN |
-| `linbanque/statements.py` | OFX / QIF / CSV parsing, automatic clearing, CSV export |
-| `linbanque/settings.py` | Preferences (`~/.config/linbanque/settings.json`) |
-| `linbanque/i18n.py`, `linbanque/en.py` | French / English interface |
-| `linbanque/ui/` | GTK 4 interface |
+| `realbank/rbk.py` | Reading and writing `.rbk` files (SQLite) |
+| `realbank/account.py` | An open account: transactions, transfers, scheduled transactions, utilities |
+| `realbank/logic.py` | Balances, label tags, scheduling, search, category report, RIB/IBAN |
+| `realbank/statements.py` | OFX / QIF / CSV parsing, automatic clearing, CSV export |
+| `realbank/settings.py` | Preferences (`~/.config/realbank/settings.json`) |
+| `realbank/i18n.py`, `realbank/en.py` | French / English interface |
+| `realbank/ui/` | GTK 4 interface |
 
 ## Licence and credits
 
-LinBanque is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+RealBank is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
 License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any
 later version. See [LICENSE](LICENSE).
 
-- RealBank was written by Pierre-Jean Goulier (Realworks). LinBanque is an independent reimplementation and contains none of RealBank's code or resources.
+- RealBank Mac was written by Pierre-Jean Goulier (Realworks). RealBank is an independent reimplementation and contains none of RealBank Mac's code or resources.
 - The documentation of the `.rbk` format and the test account files come from [MacBanque](https://github.com/jyleseigneur/MacBanque) (GPLv3), a RealBank clone for macOS.

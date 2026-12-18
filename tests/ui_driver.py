@@ -4,10 +4,10 @@ import os
 import sys
 import traceback
 
-import linbanque.ui  # noqa: F401  (selects GTK 4)
+import realbank.ui  # noqa: F401  (selects GTK 4)
 from gi.repository import GLib, Gtk
 
-from linbanque.ui.app import Application
+from realbank.ui.app import Application
 
 folder = sys.argv[1]
 app = Application()
@@ -70,7 +70,7 @@ def scenario():
     win.activate_action("win.print-selection", None)
     yield
     # create an account from the menu: the dialog, then the file it writes and opens
-    from linbanque.ui import common, params
+    from realbank.ui import common, params
     new_path = os.path.join(folder, "Nouveau compte.rbk")
     common.save_file = lambda parent, title, name, on_done, *a, **k: on_done(new_path[:-4])
     app.activate_action("new", None)
@@ -83,7 +83,7 @@ def scenario():
     assert app.windows[new_path].account.balances.bank == 100.5, "initial balance not saved"
     app.windows[new_path].close()
     yield
-    from linbanque.ui import (editor, config, params, search, balance, importer, deposit, utilities, prefs, printing,
+    from realbank.ui import (editor, config, params, search, balance, importer, deposit, utilities, prefs, printing,
                               global_window)
     dialogs = [editor.OperationEditor(win, None), editor.OperationEditor(win, win.selected()[0]),
                config.ConfigDialog(win, "scheduled"), params.ParametersDialog(win), params.CreateAccountDialog(app, win),

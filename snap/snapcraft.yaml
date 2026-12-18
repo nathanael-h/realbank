@@ -1,0 +1,34 @@
+name: realbank
+title: RealBank
+base: core24
+version: '1.0.0'
+summary: Manage your personal bank accounts (RealBank .rbk files)
+description: |
+  RealBank manages personal bank accounts and opens the .rbk files of RealBank
+  for Mac OS X directly, with no conversion: bank, committed and planned
+  balances, categories, budgets, scheduled and split transactions, transfers
+  between accounts, category report with charts, OFX/QIF/CSV import, printing.
+license: GPL-3.0-or-later
+grade: stable
+confinement: strict
+icon: data/icons/hicolor/scalable/apps/fr.isidorus.RealBank.svg
+
+apps:
+  realbank:
+    command: bin/realbank
+    desktop: share/applications/fr.isidorus.RealBank.desktop
+    common-id: fr.isidorus.RealBank
+    extensions: [gnome]
+    plugs: [home, removable-media, cups-control]
+
+parts:
+  realbank:
+    plugin: nil
+    source: .
+    source-type: local
+    build-packages: [python3-gi, gir1.2-gtk-4.0]
+    stage-packages: [python3-gi]
+    override-build: |
+      PREFIX=$CRAFT_PART_INSTALL LAUNCHER_PATH='$SNAP/share/realbank:$SNAP/usr/lib/python3/dist-packages' ./install.sh
+      sed -i 's|^Icon=.*|Icon=${SNAP}/share/icons/hicolor/scalable/apps/fr.isidorus.RealBank.svg|' \
+        $CRAFT_PART_INSTALL/share/applications/fr.isidorus.RealBank.desktop
