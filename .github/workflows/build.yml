@@ -34,6 +34,9 @@ jobs:
   snap:
     name: Snap
     runs-on: ubuntu-24.04
+    env:
+      # Snap Store login (snapcraft export-login); publishing is skipped while it is not set
+      SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
     steps:
       - uses: actions/checkout@v4
       - uses: snapcore/action-build@v1
@@ -42,6 +45,12 @@ jobs:
         with:
           name: realbank-snap
           path: ${{ steps.build.outputs.snap }}
+      # main -> edge channel, tag v* -> stable channel
+      - uses: snapcore/action-publish@v1
+        if: env.SNAPCRAFT_STORE_CREDENTIALS != '' && github.event_name == 'push'
+        with:
+          snap: ${{ steps.build.outputs.snap }}
+          release: ${{ startsWith(github.ref, 'refs/tags/v') && 'stable' || 'edge' }}
 
   windows:
     name: Windows

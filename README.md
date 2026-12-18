@@ -56,7 +56,20 @@ The [Build workflow](.github/workflows/build.yml) runs the tests on Linux and Wi
 | Snap (`realbank_*.snap`) | `snap/snapcraft.yaml` (core24, GNOME extension) | `sudo snap install --dangerous realbank_*.snap` |
 | Windows (`RealBank-windows.zip`) | `packaging/windows/realbank.spec` (MSYS2 + PyInstaller) | unzip, run `RealBank\RealBank.exe` |
 
-Download them from the workflow run's artifacts. On Windows, preferences are kept in `%APPDATA%\realbank`.
+Download them from the workflow run's artifacts.
+
+### Publishing to the Snap Store
+
+The workflow publishes the snap when the `SNAPCRAFT_STORE_CREDENTIALS` secret is set: every push to `main` goes
+to the `edge` channel, every `v*` tag to `stable`. The version comes from `realbank/__init__.py`. One-time setup:
+
+```sh
+snapcraft register realbank
+snapcraft export-login --snaps=realbank --acls package_access,package_push,package_update,package_release - \
+  | gh secret set SNAPCRAFT_STORE_CREDENTIALS
+```
+
+To release: bump `__version__`, then `git tag v1.0.1 && git push --tags`. On Windows, preferences are kept in `%APPDATA%\realbank`.
 
 ## Documentation
 
