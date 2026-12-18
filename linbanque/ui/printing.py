@@ -166,5 +166,7 @@ def print_rib(win):
     header = [f"{o.title} {o.first} {o.name}".strip(), o.address, f"{o.zipcode} {o.city}".strip(), "",
               _("Domiciliation : {d}").format(d=b.domiciliation or b.name), ""]
     cols = [(_("Code banque"), 1, 0), (_("Code guichet"), 1, 0), (_("N° de compte"), 2, 0), (_("Clé RIB"), 1, 0)]
-    rows = [[b.code, b.teller, b.account, b.key], ["", "", "", ""], ["IBAN", iban, "", ""], ["BIC", b.bic, "", ""]]
-    TablePrint(win.settings, _("Relevé d'identité bancaire"), [h for h in header if h is not None], cols, rows).run(win)
+    rows = [[b.code, b.teller, b.account, b.key]]
+    footer = f"IBAN  {iban}\nBIC  {b.bic}"  # full width: too long for a table column
+    TablePrint(win.settings, _("Relevé d'identité bancaire"), [h for h in header if h is not None], cols, rows,
+               footer).run(win)

@@ -228,7 +228,7 @@ class Application(Gtk.Application):
             common.alert(self.windows[path], _("Ce compte est déjà ouvert."))
             return True
         if not os.path.exists(path):
-            common.alert(self.active_window(), _("Compte introuvable"),
+            common.alert(self.get_active_window(), _("Compte introuvable"),
                          _("Le fichier « {path} » a été déplacé, renommé ou supprimé.").format(path=path))
             self.settings["recent"] = [p for p in self.settings["recent"] if p != path]
             self.settings.save()
@@ -239,7 +239,7 @@ class Application(Gtk.Application):
             protected = probe.password_enabled()
             probe.close()
         except rbk.RBKError as e:
-            common.alert(self.active_window(), _("Impossible d'ouvrir ce fichier"),
+            common.alert(self.get_active_window(), _("Impossible d'ouvrir ce fichier"),
                          _("« {name} » n'est pas un compte RealBank lisible ({err}).").format(name=os.path.basename(path), err=e))
             return False
         if protected and not readonly:
@@ -254,7 +254,7 @@ class Application(Gtk.Application):
                     f.remove_password()
                     f.close()
                     self._open(path, False)
-            common.choose(self.active_window(), _("Compte protégé par un mot de passe"),
+            common.choose(self.get_active_window(), _("Compte protégé par un mot de passe"),
                           _("Ce compte était protégé par un mot de passe dans RealBank. Le mot de passe ne chiffre pas "
                             "les données : il ne faisait que bloquer l'ouverture dans RealBank, et LinBanque ne sait pas "
                             "le vérifier. Vous pouvez ouvrir le compte en lecture seule, l'ouvrir en conservant la "
@@ -274,7 +274,7 @@ class Application(Gtk.Application):
         try:
             acc = Account(path, readonly=readonly)
         except rbk.RBKError as e:
-            common.alert(self.active_window(), _("Impossible d'ouvrir ce fichier"), str(e))
+            common.alert(self.get_active_window(), _("Impossible d'ouvrir ce fichier"), str(e))
             return False
         win = AccountWindow(self, acc)
         self.windows[path] = win
@@ -309,17 +309,17 @@ class Application(Gtk.Application):
 
     def on_new(self):
         from .params import CreateAccountDialog
-        CreateAccountDialog(self, self.active_window()).present()
+        CreateAccountDialog(self, self.get_active_window()).present()
 
     def on_open(self):
-        common.open_file(self.active_window(), _("Ouvrir un compte"), self.open_account,
+        common.open_file(self.get_active_window(), _("Ouvrir un compte"), self.open_account,
                          [common.RBK_FILTER(), common.ALL_FILTER()], self.settings.default_folder())
 
     def on_delete_account(self):
         def chosen(path):
             path = os.path.abspath(path)
             if path in self.windows:
-                common.alert(self.active_window(), _("Fermez d'abord ce compte."))
+                common.alert(self.get_active_window(), _("Fermez d'abord ce compte."))
                 return
 
             def doit():
@@ -333,9 +333,9 @@ class Application(Gtk.Application):
                 self.refresh_recent()
                 if self.global_window:
                     self.global_window.refresh()
-            common.confirm(self.active_window(), _("Effacer le compte « {name} » ?").format(name=os.path.basename(path)),
+            common.confirm(self.get_active_window(), _("Effacer le compte « {name} » ?").format(name=os.path.basename(path)),
                            _("Le fichier est placé dans la corbeille."), doit, yes=_("Effacer"))
-        common.open_file(self.active_window(), _("Effacer un compte"), chosen, [common.RBK_FILTER()],
+        common.open_file(self.get_active_window(), _("Effacer un compte"), chosen, [common.RBK_FILTER()],
                          self.settings.default_folder())
 
     def on_clear_recent(self):
@@ -349,7 +349,7 @@ class Application(Gtk.Application):
             self.apply_css()
             for w in self.windows.values():
                 w.refresh()
-        common.confirm(self.active_window(), _("Réinitialiser les préférences ?"),
+        common.confirm(self.get_active_window(), _("Réinitialiser les préférences ?"),
                        _("Les fichiers comptes ne sont pas modifiés."), doit)
 
     def on_quit(self):
@@ -359,7 +359,7 @@ class Application(Gtk.Application):
 
     def on_prefs(self):
         from .prefs import PreferencesDialog
-        PreferencesDialog(self, self.active_window()).present()
+        PreferencesDialog(self, self.get_active_window()).present()
 
     def preferences_changed(self, language_changed=False):
         self.settings.save()
@@ -369,7 +369,7 @@ class Application(Gtk.Application):
         if self.global_window:
             self.global_window.refresh()
         if language_changed:
-            common.alert(self.active_window(), _("La langue sera appliquée au prochain démarrage de LinBanque."))
+            common.alert(self.get_active_window(), _("La langue sera appliquée au prochain démarrage de LinBanque."))
 
     def on_global(self):
         from .global_window import GlobalWindow
@@ -384,12 +384,12 @@ class Application(Gtk.Application):
         for folder in (DOCS, os.path.join(sys.prefix, "share", "doc", "linbanque")):
             p = os.path.join(folder, name)
             if os.path.exists(p):
-                common.open_uri(p, self.active_window())
+                common.open_uri(p, self.get_active_window())
                 return
-        common.alert(self.active_window(), _("Manuel introuvable"), name)
+        common.alert(self.get_active_window(), _("Manuel introuvable"), name)
 
     def on_about(self):
-        d = Gtk.AboutDialog(transient_for=self.active_window(), modal=True)
+        d = Gtk.AboutDialog(transient_for=self.get_active_window(), modal=True)
         d.set_program_name(APP_NAME)
         d.set_version(__version__)
         d.set_logo_icon_name("linbanque")

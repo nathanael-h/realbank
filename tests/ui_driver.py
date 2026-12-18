@@ -13,6 +13,18 @@ folder = sys.argv[1]
 app = Application()
 errors = []
 sys.excepthook = lambda *exc: errors.append("".join(traceback.format_exception(*exc)))
+pdfs = []
+_print_run = Gtk.PrintOperation.run
+
+
+def print_to_pdf(op, _action, parent):
+    """The print dialog waits for a click: print to a PDF file instead, to check the real drawing code."""
+    pdfs.append(os.path.join(folder, "print%d.pdf" % len(pdfs)))
+    op.set_export_filename(pdfs[-1])
+    return _print_run(op, Gtk.PrintOperationAction.EXPORT, parent)
+
+
+Gtk.PrintOperation.run = print_to_pdf
 
 
 def step(gen):
@@ -33,6 +45,43 @@ def scenario():
     yield
     win = app.windows[acc_path]
     win.view.get_model().select_item(0, True)
+    yield
+    # every menu and toolbar action, through the real action path (the menus are what users click)
+    skip = {"quit", "manual", "close", "bank-site", "open-attachment",  # quit, or launch an external program
+            "saved-search"}  # only offered for searches that exist
+    for group in (app, win):
+        prefix = "app." if group is app else "win."
+        for name in sorted(group.list_actions()):
+            if name in skip:
+                continue
+            target = group.lookup_action(name).get_parameter_type()
+            param = None if target is None else (GLib.Variant.new_string("posts") if target.dup_string() == "s"
+                                                 else GLib.Variant.new_int32(0) if target.dup_string() == "i"
+                                                 else GLib.Variant.new_string(acc_path))
+            if prefix == "app.":
+                app.activate_action(name, param)
+            else:
+                win.activate_action(prefix + name, param)
+            yield
+            for w in list(Gtk.Window.list_toplevels()):
+                if w is not win and w not in app.windows.values():
+                    w.close()
+    win.view.get_model().select_item(0, True)
+    win.activate_action("win.print-selection", None)
+    yield
+    # create an account from the menu: the dialog, then the file it writes and opens
+    from linbanque.ui import common, params
+    new_path = os.path.join(folder, "Nouveau compte.rbk")
+    common.save_file = lambda parent, title, name, on_done, *a, **k: on_done(new_path[:-4])
+    app.activate_action("new", None)
+    yield
+    dlg = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, params.CreateAccountDialog))
+    dlg.initial.set_text("100,50")
+    dlg.create()
+    yield
+    assert new_path in app.windows, "created account not opened"
+    assert app.windows[new_path].account.balances.bank == 100.5, "initial balance not saved"
+    app.windows[new_path].close()
     yield
     from linbanque.ui import (editor, config, params, search, balance, importer, deposit, utilities, prefs, printing,
                               global_window)
@@ -110,6 +159,8 @@ def activate(_a):
 app.connect("activate", activate)
 app.do_activate = lambda: None
 app.run([])
+if len(pdfs) < 2 or not all(os.path.getsize(f) > 1000 for f in pdfs):
+    errors.append("printing produced no PDF: %r" % pdfs)
 if not done:
     errors.append("scenario did not finish")
 if errors:
