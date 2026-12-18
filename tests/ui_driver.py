@@ -93,6 +93,16 @@ def scenario():
     for d in dialogs:
         d.present()
         yield
+
+    def checks(w):
+        if isinstance(w, Gtk.CheckButton):
+            yield w
+        c = w.get_first_child()
+        while c:
+            yield from checks(c)
+            c = c.get_next_sibling()
+    pref = next(d for d in dialogs if isinstance(d, prefs.PreferencesDialog))
+    assert all(c.get_label() for c in checks(pref)), "preference checkbox without text"
     # editor round trip: add an operation with a split
     ed = editor.OperationEditor(win, None)
     ed.label.set_text("Test UI")

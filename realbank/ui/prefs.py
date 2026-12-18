@@ -24,7 +24,7 @@ class PreferencesDialog(common.Dialog):
                 getattr(g, f"set_margin_{m}")(12)
             for r in rows:
                 kind, key, lab = r[0], r[1], r[2]
-                w = self.widget(kind, key, r[3] if len(r) > 3 else None)
+                w = self.widget(kind, key, r[3] if len(r) > 3 else None, lab)
                 if kind == "check":
                     g.attach(w, 0, g._row, 2, 1)
                     g._row += 1
@@ -81,10 +81,10 @@ class PreferencesDialog(common.Dialog):
         self.add_button(_("Annuler"))
         self.add_button(_("Enregistrer"), self.save, suggested=True)
 
-    def widget(self, kind, key, options):
+    def widget(self, kind, key, options, label=None):
         v = self.s[key]
         if kind == "check":
-            w = Gtk.CheckButton(label=None, active=bool(v))
+            w = Gtk.CheckButton(label=label, active=bool(v))
             self.getters[key] = w.get_active
             return w
         if kind == "text":
