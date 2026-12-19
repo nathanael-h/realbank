@@ -65,8 +65,9 @@ to the `edge` channel, every `v*` tag to `stable`. The version comes from `realb
 
 ```sh
 snapcraft register realbank
-snapcraft export-login --snaps=realbank --acls package_access,package_push,package_update,package_release - \
-  | gh secret set SNAPCRAFT_STORE_CREDENTIALS
+# to a file: with "-", snapcraft wraps the credentials in explanatory text
+snapcraft export-login --snaps=realbank --acls package_access,package_push,package_update,package_release creds.txt
+gh secret set SNAPCRAFT_STORE_CREDENTIALS < creds.txt && rm creds.txt
 ```
 
 To release: bump `__version__`, then `git tag v1.0.1 && git push --tags`. On Windows, preferences are kept in `%APPDATA%\realbank`.
