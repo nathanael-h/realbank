@@ -32,7 +32,15 @@ RealBank gère vos comptes bancaires personnels sous Linux. C'est le successeur 
 
 ## 1. Installation et lancement
 
-RealBank a besoin de Python 3.10 ou plus récent, de GTK 4 et de PyGObject. La plupart des distributions les fournissent :
+**Installer depuis un magasin ou un paquet** (le plus simple) :
+
+- Linux, Snap Store : `sudo snap install realbank`, ou cherchez « RealBank » dans la logithèque d'Ubuntu ([snapcraft.io/realbank](https://snapcraft.io/realbank)) ;
+- Linux, Flatpak : téléchargez `realbank-<version>-x86_64.flatpak` dans la [dernière version publiée](https://github.com/nathanael-h/realbank/releases/latest), puis `flatpak install --user realbank-*.flatpak` ;
+- Windows : téléchargez `RealBank-<version>-windows.zip` dans la [dernière version publiée](https://github.com/nathanael-h/realbank/releases/latest), décompressez-le et lancez `RealBank\RealBank.exe`. Les préférences sont gardées dans `%APPDATA%\realbank`.
+
+Avec le Snap, pour ouvrir des comptes sur une clé USB ou un disque externe : `sudo snap connect realbank:removable-media`.
+
+**Depuis le code source.** RealBank a besoin de Python 3.10 ou plus récent, de GTK 4 et de PyGObject. La plupart des distributions les fournissent :
 
 | Distribution | Commande |
 |---|---|
@@ -60,12 +68,6 @@ Le script installe trois choses :
 - l'association des fichiers `.rbk`, pour qu'un double-clic sur un compte l'ouvre dans RealBank.
 
 Pour désinstaller : `./install.sh --remove`. Vos comptes et vos préférences sont conservés.
-
-**Flatpak, Snap et Windows.** Des paquets prêts à installer sont produits par la compilation automatique du projet (voir le README) :
-
-- Flatpak : `flatpak install --user realbank.flatpak` ;
-- Snap : `sudo snap install --dangerous realbank_*.snap` ;
-- Windows : décompressez `RealBank-windows.zip` et lancez `RealBank\RealBank.exe`. Les préférences sont gardées dans `%APPDATA%\realbank`.
 
 **Langue.** L'interface est en français ou en anglais selon la langue du système. Pour la changer, allez dans **Préférences › Démarrage › Langue de l'interface**, puis relancez RealBank.
 

@@ -10,6 +10,19 @@ RealBank (`.rbk`). Interface en français et en anglais.*
 
 ![Account window](docs/images/fenetre-compte.png)
 
+## Install
+
+[![Get it from the Snap Store](https://snapcraft.io/static/images/badges/en/snap-store-black.svg)](https://snapcraft.io/realbank)
+
+| System | How |
+|---|---|
+| Linux (Snap) | `sudo snap install realbank` — [snapcraft.io/realbank](https://snapcraft.io/realbank) |
+| Linux (Flatpak) | download `realbank-<version>-x86_64.flatpak` from the [latest release](https://github.com/nathanael-h/realbank/releases/latest), then `flatpak install --user realbank-*.flatpak` |
+| Windows | download `RealBank-<version>-windows.zip` from the [latest release](https://github.com/nathanael-h/realbank/releases/latest), unzip it, run `RealBank\RealBank.exe` |
+| Linux (from source) | see [Running](#running) |
+
+On Windows, preferences are kept in `%APPDATA%\realbank`.
+
 ## Features
 
 - Opens RealBank 1.8 and 2.x accounts with no conversion. The files stay readable by RealBank.
@@ -46,22 +59,30 @@ python3 -m realbank                 # from this folder
 ./install.sh --remove                # uninstalls (accounts and preferences are kept)
 ```
 
-## Packages
+## Building and releasing
 
-The [Build workflow](.github/workflows/build.yml) runs the tests on Linux and Windows and builds:
+The [Build workflow](.github/workflows/build.yml) runs the tests on Linux and on a Windows desktop, then builds the
+packages (downloadable from each run's artifacts):
 
-| Package | Built from | Install |
-|---|---|---|
-| Flatpak (`realbank.flatpak`) | `fr.isidorus.RealBank.yml` (GNOME 51 runtime) | `flatpak install --user realbank.flatpak` |
-| Snap (`realbank_*.snap`) | `snap/snapcraft.yaml` (core24, GNOME extension) | `sudo snap install --dangerous realbank_*.snap` |
-| Windows (`RealBank-windows.zip`) | `packaging/windows/realbank.spec` (MSYS2 + PyInstaller) | unzip, run `RealBank\RealBank.exe` |
+| Package | Built from |
+|---|---|
+| Snap | `snap/snapcraft.yaml` (core24, GNOME extension) |
+| Flatpak | `fr.isidorus.RealBank.yml` (GNOME 51 runtime) |
+| Windows zip | `packaging/windows/realbank.spec` (MSYS2 + PyInstaller) |
 
-Download them from the workflow run's artifacts.
+**Release.** Bump `__version__` in `realbank/__init__.py` (and add a `<release>` to
+`data/fr.isidorus.RealBank.metainfo.xml`), commit, then:
 
-### Publishing to the Snap Store
+```sh
+git tag v1.0.1 && git push origin main v1.0.1
+```
 
-The workflow publishes the snap when the `SNAPCRAFT_STORE_CREDENTIALS` secret is set: every push to `main` goes
-to the `edge` channel, every `v*` tag to `stable`. The version comes from `realbank/__init__.py`. One-time setup:
+The tag publishes the snap to the Snap Store `stable` channel and creates the
+[GitHub release](https://github.com/nathanael-h/realbank/releases) with the Flatpak and Windows packages attached
+and notes listing the commits since the previous tag (`packaging/release-notes.sh`). Every push to `main` publishes
+the snap to the `edge` channel.
+
+**Snap Store access** (done once; the workflow skips publishing while the secret is missing):
 
 ```sh
 snapcraft register realbank
@@ -69,8 +90,6 @@ snapcraft register realbank
 snapcraft export-login --snaps=realbank --acls package_access,package_push,package_update,package_release creds.txt
 gh secret set SNAPCRAFT_STORE_CREDENTIALS < creds.txt && rm creds.txt
 ```
-
-To release: bump `__version__`, then `git tag v1.0.1 && git push --tags`. On Windows, preferences are kept in `%APPDATA%\realbank`.
 
 ## Documentation
 

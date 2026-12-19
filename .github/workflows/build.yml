@@ -12,7 +12,7 @@ jobs:
     name: Tests (Linux)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y python3-gi python3-gi-cairo gir1.2-gtk-4.0 libgtk-4-bin
       - run: command -v gtk4-broadwayd  # otherwise the UI test is skipped
       - run: python3 -m unittest discover -s tests -t . -v
@@ -24,7 +24,7 @@ jobs:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
         with:
           bundle: realbank.flatpak
@@ -38,10 +38,10 @@ jobs:
       # Snap Store login (snapcraft export-login); publishing is skipped while it is not set
       SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: snapcore/action-build@v1
         id: build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: realbank-snap
           path: ${{ steps.build.outputs.snap }}
@@ -59,7 +59,7 @@ jobs:
       run:
         shell: msys2 {0}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
@@ -83,7 +83,34 @@ jobs:
           ./dist/RealBank/RealBank.exe --help
           cp LICENSE README.md dist/RealBank/
           (cd dist && zip -qr ../RealBank-windows.zip RealBank)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: realbank-windows
           path: RealBank-windows.zip
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, flatpak, snap, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the notes list the commits since the previous tag
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          V=${TAG#v}
+          mv artifacts/realbank-windows/RealBank-windows.zip "RealBank-$V-windows.zip"
+          mv artifacts/realbank-x86_64.flatpak/realbank.flatpak "realbank-$V-x86_64.flatpak"
+          mv artifacts/realbank-snap/*.snap .
+          packaging/release-notes.sh "$TAG" > notes.md
+          gh release create "$TAG" --title "RealBank $V" --notes-file notes.md \
+            "RealBank-$V-windows.zip" "realbank-$V-x86_64.flatpak" realbank_*.snap

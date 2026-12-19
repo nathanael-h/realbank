@@ -43,7 +43,15 @@ The interface follows RealBank's vocabulary. In the files and in the French inte
 
 ## 1. Installing and starting
 
-RealBank needs Python 3.10 or later, GTK 4 and PyGObject. Most distributions provide them:
+**Install from a store or a package** (the simplest way):
+
+- Linux, Snap Store: `sudo snap install realbank`, or search for "RealBank" in Ubuntu's software centre ([snapcraft.io/realbank](https://snapcraft.io/realbank));
+- Linux, Flatpak: download `realbank-<version>-x86_64.flatpak` from the [latest release](https://github.com/nathanael-h/realbank/releases/latest), then `flatpak install --user realbank-*.flatpak`;
+- Windows: download `RealBank-<version>-windows.zip` from the [latest release](https://github.com/nathanael-h/realbank/releases/latest), unzip it and run `RealBank\RealBank.exe`. Preferences are kept in `%APPDATA%\realbank`.
+
+With the Snap, to open accounts on a USB stick or external drive: `sudo snap connect realbank:removable-media`.
+
+**From source.** RealBank needs Python 3.10 or later, GTK 4 and PyGObject. Most distributions provide them:
 
 | Distribution | Command |
 |---|---|
@@ -71,12 +79,6 @@ The script installs three things:
 - the `.rbk` file association, so that double-clicking an account opens it in RealBank.
 
 To uninstall: `./install.sh --remove`. Your accounts and preferences are kept.
-
-**Flatpak, Snap and Windows.** Ready-to-install packages are produced by the project's automated build (see the README):
-
-- Flatpak: `flatpak install --user realbank.flatpak`;
-- Snap: `sudo snap install --dangerous realbank_*.snap`;
-- Windows: unzip `RealBank-windows.zip` and run `RealBank\RealBank.exe`. Preferences are kept in `%APPDATA%\realbank`.
 
 **Language.** The interface is in English or French, following the system language. To change it, go to **Preferences › Startup › Interface language**, then restart RealBank.
 
